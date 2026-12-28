@@ -21,7 +21,7 @@ const finished = computed(() => index.value === props.slides.length - 1)
 
 <template>
   <div class="moldura-video overflow-hidden rounded-2xl bg-black">
-    <video v-if="video" controls playsinline preload="metadata" :poster="video.poster" :src="video.src" aria-label="Vídeo de apresentação" class="aspect-video w-full" />
+    <video v-if="video" controls playsinline preload="metadata" :poster="video.poster" :src="video.src" aria-label="Vídeo de apresentação" class="mx-auto max-h-[75vh] w-full" />
     <div v-else class="relative grid aspect-video place-items-center p-5 text-center">
       <button v-if="index < 0" type="button" class="absolute inset-0 grid place-content-center justify-items-center gap-3 p-4" @click="play">
         <span class="botao-play grid size-18 place-items-center rounded-full bg-red-600 text-white"><UIcon name="i-lucide-play" class="size-9" /></span>
