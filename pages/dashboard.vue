@@ -3,6 +3,7 @@ definePageMeta({ middleware: 'auth' })
 
 const store = useCourseStore()
 const copy = useCopy()
+const { newTheme } = useRuntimeConfig().public
 
 const help = computed(() => [
   { title: 'Mentoria presencial', icon: 'i-lucide-users', text: 'Separe 30 minutos com sua mentora e leve uma situação real da semana.', button: 'Copiar pedido de mentoria', message: 'Oi! Podemos marcar uma mentoria presencial? Quero praticar: [tema]. Posso em [dia e hora].' },
@@ -11,7 +12,8 @@ const help = computed(() => [
 </script>
 
 <template>
-  <div class="space-y-8">
+  <PainelNovo v-if="newTheme" :help="help" />
+  <div v-else class="space-y-8">
     <section class="card">
       <h1 class="text-2xl font-bold">Oi, {{ store.userName }}!</h1>
       <p class="text-slate-600">{{ store.completedCount }} de {{ store.totalLessons }} aulas concluídas ({{ store.progress }}%)</p>

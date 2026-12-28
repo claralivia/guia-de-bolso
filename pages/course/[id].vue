@@ -32,7 +32,7 @@ useHead({ title: () => `${lesson.value?.title ?? course.value?.title} | ${store.
     <UButton to="/dashboard" variant="link" size="lg" icon="i-lucide-arrow-left" class="px-0">Painel</UButton>
     <p class="font-semibold text-orange-700">{{ course.title }}</p>
 
-    <nav aria-label="Aulas do módulo" class="flex flex-wrap gap-2">
+    <nav aria-label="Aulas do módulo" class="aulas-nav flex flex-wrap gap-2">
       <UButton
         v-for="item in course.lessons"
         :key="item.id"

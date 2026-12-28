@@ -3,7 +3,7 @@ const store = useCourseStore()
 const route = useRoute()
 const name = ref(store.userName || store.content.student.nickname)
 const remote = useRemote()
-const { privateMode } = useRuntimeConfig().public
+const { privateMode, newTheme } = useRuntimeConfig().public
 const account = ref(privateMode)
 const email = ref('')
 const password = ref('')
@@ -38,6 +38,13 @@ async function submit() {
 
 <template>
   <div class="mx-auto max-w-md space-y-4">
+    <div v-if="newTheme" class="py-4 text-center">
+      <span class="mx-auto grid size-16 place-items-center rounded-3xl bg-orange-700">
+        <UIcon name="i-lucide-glasses" class="size-9 text-(--ui-text-inverted)" />
+      </span>
+      <p class="mt-3 text-2xl font-extrabold">{{ store.appName }}</p>
+      <p class="text-slate-600">Guias rápidos para o dia a dia.</p>
+    </div>
     <form v-if="!account" class="card space-y-4" @submit.prevent="submit">
       <h1 class="text-2xl font-bold">Entrar</h1>
       <p class="text-slate-600">Para ver a demonstração, basta um nome. O progresso fica salvo somente neste aparelho.</p>

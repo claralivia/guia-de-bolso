@@ -141,7 +141,7 @@ async function save() {
 
     <UButton variant="soft" size="lg" icon="i-lucide-plus" @click="addModule">Novo módulo</UButton>
 
-    <div class="sticky bottom-3">
+    <div class="acima-da-barra sticky bottom-3">
       <UButton type="submit" size="xl" block :loading="saving" icon="i-lucide-save">Salvar</UButton>
     </div>
   </form>
