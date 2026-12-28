@@ -43,7 +43,7 @@ const faq = computed(() => [
       <span class="text-slate-600">(mentira: amanhã ele volta)</span>
     </div>
 
-    <div class="mt-6 flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:items-start">
+    <div :class="['mt-6 flex flex-col gap-8', landing.video ? 'lg:grid lg:grid-cols-2 lg:items-start' : 'mx-auto max-w-2xl']">
       <div class="z-20 self-stretch bg-[#fffaf5] py-2 lg:sticky lg:top-20 lg:self-start [@media(min-height:700px)]:max-lg:sticky [@media(min-height:700px)]:max-lg:top-[3.75rem]">
         <section v-if="landing.video" aria-label="Apresentação" class="overflow-hidden rounded-2xl border border-orange-900/10">
           <video controls playsinline preload="metadata" :poster="landing.video.poster" :src="landing.video.src" aria-label="Vídeo de apresentação" class="aspect-video w-full" />
