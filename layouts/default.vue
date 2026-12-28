@@ -17,10 +17,11 @@ async function leave() {
       <nav aria-label="Principal" class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <NuxtLink to="/" class="flex min-h-11 items-center gap-2 font-bold">
           <UIcon name="i-lucide-glasses" class="size-6 text-orange-700" />
-          A Chata Ensina
+          {{ store.appName }}
         </NuxtLink>
         <div v-if="mounted && store.isLoggedIn" class="flex gap-1">
           <UButton to="/dashboard" variant="ghost" size="xl" icon="i-lucide-layout-dashboard" aria-label="Meu painel" />
+          <UButton to="/personalizar" variant="ghost" size="xl" icon="i-lucide-settings" aria-label="Personalizar" />
           <UButton variant="ghost" color="neutral" size="xl" icon="i-lucide-log-out" aria-label="Sair" @click="leave" />
         </div>
         <UButton v-else to="/login" variant="soft" size="lg">Entrar</UButton>

@@ -11,6 +11,11 @@ grant select on public.chata_content to authenticated;
 create policy "dona le o proprio conteudo" on public.chata_content
   for select to authenticated using (owner = (select auth.uid()));
 
+-- A dona edita apenas o próprio conteúdo.
+grant update (data, updated_at) on public.chata_content to authenticated;
+create policy "dona edita o proprio conteudo" on public.chata_content
+  for update to authenticated using (owner = (select auth.uid())) with check (owner = (select auth.uid()));
+
 -- Vídeos e imagens privados.
 insert into storage.buckets (id, name, public) values ('chata-media', 'chata-media', false)
 on conflict (id) do nothing;

@@ -9,24 +9,26 @@ const course = computed(() => store.getModule(route.params.id))
 if (!course.value) throw createError({ statusCode: 404, message: 'Módulo não encontrado', fatal: true })
 
 const lesson = computed(() =>
-  course.value.lessons.find((item) => item.id === route.query.aula) ?? course.value.lessons[0]
+  course.value?.lessons.find((item) => item.id === route.query.aula) ?? course.value?.lessons[0]
 )
-const done = computed(() => store.isDone(course.value.id, lesson.value.id))
+const done = computed(() => Boolean(lesson.value) && store.isDone(course.value.id, lesson.value.id))
 const checks = computed({
-  get: () => store.checks[`${course.value.id}/${lesson.value.id}`] ?? [],
+  get: () => store.checks[`${course.value?.id}/${lesson.value?.id}`] ?? [],
   set: (values) => store.setChecks(course.value.id, lesson.value.id, values)
 })
+
+const checkItems = computed(() => (lesson.value?.checklist ?? []).map((text) => ({ label: text, value: text.replaceAll('"', "'") })))
 
 const lessonIcon = (item) => {
   if (store.isDone(course.value.id, item.id)) return 'i-lucide-circle-check'
   return store.canOpen(item) ? 'i-lucide-book-open' : 'i-lucide-lock'
 }
 
-useHead({ title: () => `${lesson.value.title} | A Chata Ensina` })
+useHead({ title: () => `${lesson.value?.title ?? course.value?.title} | ${store.appName}` })
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div v-if="course" class="space-y-6">
     <UButton to="/dashboard" variant="link" size="lg" icon="i-lucide-arrow-left" class="px-0">Painel</UButton>
     <p class="font-semibold text-orange-700">{{ course.title }}</p>
 
@@ -45,7 +47,9 @@ useHead({ title: () => `${lesson.value.title} | A Chata Ensina` })
       </UButton>
     </nav>
 
-    <section v-if="!store.canOpen(lesson)" class="card text-center">
+    <p v-if="!lesson" class="card">Este módulo ainda não tem aulas.</p>
+
+    <section v-else-if="!store.canOpen(lesson)" class="card text-center">
       <UIcon name="i-lucide-lock" class="size-8 text-orange-700" />
       <h1 class="mt-2 text-xl font-bold">{{ lesson.title }}</h1>
       <p class="my-3 text-slate-600">Esta aula faz parte do acesso completo.</p>
@@ -89,7 +93,7 @@ useHead({ title: () => `${lesson.value.title} | A Chata Ensina` })
 
       <section class="card">
         <h2 class="text-lg font-bold">Checklist</h2>
-        <UCheckboxGroup v-model="checks" :items="lesson.checklist" size="xl" class="mt-3" aria-label="Checklist da aula" :ui="{ fieldset: 'gap-y-4' }" />
+        <UCheckboxGroup v-model="checks" :items="checkItems" size="xl" class="mt-3" aria-label="Checklist da aula" :ui="{ fieldset: 'gap-y-4' }" />
       </section>
 
       <MentoriaCard :pratica="lesson.mentoriaPratica" />

@@ -4,10 +4,10 @@ definePageMeta({ middleware: 'auth' })
 const store = useCourseStore()
 const copy = useCopy()
 
-const help = [
+const help = computed(() => [
   { title: 'Mentoria presencial', icon: 'i-lucide-users', text: 'Separe 30 minutos com sua mentora e leve uma situação real da semana.', button: 'Copiar pedido de mentoria', message: 'Oi! Podemos marcar uma mentoria presencial? Quero praticar: [tema]. Posso em [dia e hora].' },
-  { title: 'Suporte', icon: 'i-lucide-life-buoy', text: 'Algo não abriu ou ficou confuso? Envie a mensagem pronta para sua mentora.', button: 'Copiar pedido de suporte', message: 'Oi! Preciso de ajuda na plataforma A Chata Ensina.\nAula: [nome]\nO que aconteceu: [descrição]' }
-]
+  { title: 'Suporte', icon: 'i-lucide-life-buoy', text: 'Algo não abriu ou ficou confuso? Envie a mensagem pronta para sua mentora.', button: 'Copiar pedido de suporte', message: `Oi! Preciso de ajuda na plataforma ${store.appName}.\nAula: [nome]\nO que aconteceu: [descrição]` }
+])
 </script>
 
 <template>

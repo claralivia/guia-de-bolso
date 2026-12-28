@@ -14,11 +14,12 @@ export default defineNuxtConfig({
     '/login': { ssr: false },
     '/checkout': { ssr: false },
     '/dashboard': { ssr: false },
+    '/personalizar': { ssr: false },
     '/course/**': { ssr: false }
   },
   app: {
     head: {
-      title: 'A Chata Ensina',
+      title: 'Guia de Bolso',
       htmlAttrs: { lang: 'pt-BR', class: 'light' },
       meta: [
         { name: 'description', content: 'Guias rápidos de rotina administrativa e financeira.' },

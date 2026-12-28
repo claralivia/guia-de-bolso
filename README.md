@@ -1,6 +1,6 @@
-# A Chata Ensina
+# Guia de Bolso
 
-Plataforma de guias rápidos de rotina administrativa e financeira, pensada para o celular.
+Plataforma de minicursos em guias rápidos, pensada para o celular e editável pelo próprio site.
 
 **Stack:** Nuxt 3, Nuxt UI, Tailwind, Pinia e Supabase (Auth, Postgres com RLS e Storage).
 
@@ -9,6 +9,7 @@ Plataforma de guias rápidos de rotina administrativa e financeira, pensada para
 - Visitantes veem um **conteúdo de demonstração fictício** (`data/demo.json`).
 - Quem tem conta recebe o **próprio conteúdo**, salvo no banco: nomes, aulas, textos e vídeos.
 - O acesso é controlado por Row Level Security; as mídias ficam em um bucket privado, com links temporários.
+- A tela **Personalizar** edita nome, textos, módulos e aulas. Na demonstração nada é gravado.
 - Progresso e checklists ficam no `localStorage` do aparelho.
 - O checkout é uma brincadeira: nada é cobrado.
 

@@ -10,11 +10,18 @@ export const useCourseStore = defineStore('course', {
     premium: false,
     completed: [],
     checks: {},
-    // Conteúdo vindo do banco. Fica só na memória, nunca no localStorage.
-    privateContent: null
+    // Fica só na memória, nunca no localStorage.
+    // override: o que aparece na tela (do banco, ou a edição de teste da demonstração).
+    // source: o conteúdo como está no banco, com as mídias ainda como "storage:".
+    override: null,
+    source: null
   }),
   getters: {
-    content: (state) => state.privateContent ?? demo,
+    content: (state) => state.override ?? demo,
+    editable: (state) => state.source ?? state.override ?? demo,
+    appName() {
+      return this.content.appName || demo.appName
+    },
     modules() {
       return this.content.modules
     },
@@ -47,10 +54,12 @@ export const useCourseStore = defineStore('course', {
     },
     logout() {
       this.userName = ''
-      this.privateContent = null
+      this.override = null
+      this.source = null
     },
-    setPrivateContent(content) {
-      this.privateContent = content
+    setContent(override, source = null) {
+      this.override = override
+      this.source = source
     },
     unlockPremium() {
       this.premium = true

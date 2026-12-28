@@ -34,7 +34,24 @@ export function useRemote() {
     // A política de acesso (RLS) só devolve a linha da própria pessoa.
     const { data } = await supabase.from('chata_content').select('data').limit(1).maybeSingle()
     if (!data) return false
-    store.setPrivateContent(await signMedia(data.data))
+    store.setContent(await signMedia(data.data), data.data)
+    return true
+  }
+
+  // Com conta, grava no banco. Na demonstração, vale só até recarregar a página.
+  async function save(content) {
+    if (!store.source) {
+      store.setContent(content)
+      return false
+    }
+    const supabase = await getClient()
+    const { data, error } = await supabase
+      .from('chata_content')
+      .update({ data: content, updated_at: new Date().toISOString() })
+      .not('owner', 'is', null)
+      .select('id')
+    if (error || !data?.length) throw new Error('Não foi possível salvar. Entre de novo e tente outra vez.')
+    store.setContent(await signMedia(content), content)
     return true
   }
 
@@ -54,5 +71,5 @@ export function useRemote() {
     store.logout()
   }
 
-  return { enabled, load, signIn, signOut }
+  return { enabled, load, save, signIn, signOut }
 }

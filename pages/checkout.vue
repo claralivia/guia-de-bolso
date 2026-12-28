@@ -78,7 +78,7 @@ const stateClass = (active) =>
 
     <aside class="card space-y-4 lg:sticky lg:top-6" aria-label="Resumo do pedido">
       <h2 class="text-lg font-bold">Resumo</h2>
-      <p class="font-semibold">A Chata Ensina: {{ store.modules.length }} módulos</p>
+      <p class="font-semibold">{{ store.appName }}: {{ store.modules.length }} módulos</p>
       <dl class="space-y-2">
         <div class="flex justify-between gap-3">
           <dt>Valor</dt>

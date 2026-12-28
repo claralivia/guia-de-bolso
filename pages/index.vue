@@ -22,13 +22,16 @@ onBeforeUnmount(() => clearInterval(timer))
 const content = computed(() => store.content)
 const landing = computed(() => content.value.landing)
 
-const faq = [
+const first = computed(() => store.modules.find((item) => item.priority) ?? store.modules[0])
+const openTitles = computed(() => store.modules.filter((item) => item.lessons.some((lesson) => lesson.free)).map((item) => item.title))
+
+const faq = computed(() => [
   { label: 'Preciso pagar alguma coisa?', content: 'Não. O valor riscado no checkout é brincadeira e nada é cobrado.' },
   { label: 'Tem que assistir vídeo?', content: 'Não. Cada aula é um guia rápido com passo a passo, modelos para copiar e checklist.' },
-  { label: 'O que já vem aberto?', content: 'Português & Comunicação Administrativa e Planilhas Financeiras sem Caos.' },
+  { label: 'O que já vem aberto?', content: openTitles.value.join(', ') || 'Nenhuma aula aberta por enquanto.' },
   { label: 'Onde o progresso fica salvo?', content: 'Somente no navegador deste aparelho. Em outro aparelho, ele começa do zero.' },
   { label: 'Funciona no celular?', content: 'Sim. A ideia é consultar no celular ou na escrivaninha, copiar e usar.' }
-]
+])
 </script>
 
 <template>
@@ -63,7 +66,7 @@ const faq = [
             Boleto em aberto, textão no WhatsApp e planilha <span class="text-orange-700">final_v7</span>?
           </h1>
           <p class="mt-4 text-lg text-slate-700">
-            Comece por <strong>Português & Comunicação</strong>. Uma mensagem clara evita a segunda, a terceira e a ligação de vinte minutos.
+            <template v-if="first">Comece por <strong>{{ first.title }}</strong>. </template>Uma mensagem clara evita a segunda, a terceira e a ligação de vinte minutos.
           </p>
         </section>
 
