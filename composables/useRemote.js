@@ -1,0 +1,58 @@
+// Acesso ao conteúdo privado no Supabase. Sem as variáveis de ambiente, o app roda só com a demonstração.
+const BUCKET = 'chata-media'
+const PREFIX = 'storage:'
+let client
+
+export function useRemote() {
+  const { supabaseUrl, supabaseKey } = useRuntimeConfig().public
+  const store = useCourseStore()
+  const enabled = Boolean(supabaseUrl && supabaseKey)
+
+  async function getClient() {
+    if (!client) {
+      const { createClient } = await import('@supabase/supabase-js')
+      client = createClient(supabaseUrl, supabaseKey)
+    }
+    return client
+  }
+
+  // Troca "storage:arquivo" por um link temporário do bucket privado.
+  async function signMedia(value) {
+    if (typeof value === 'string' && value.startsWith(PREFIX)) {
+      const { data } = await (await getClient()).storage.from(BUCKET).createSignedUrl(value.slice(PREFIX.length), 60 * 60 * 6)
+      return data?.signedUrl ?? ''
+    }
+    if (!value || typeof value !== 'object') return value
+    const entries = await Promise.all(Object.entries(value).map(async ([key, item]) => [key, await signMedia(item)]))
+    return Array.isArray(value) ? entries.map(([, item]) => item) : Object.fromEntries(entries)
+  }
+
+  async function load() {
+    const supabase = await getClient()
+    const { data: auth } = await supabase.auth.getSession()
+    if (!auth.session) return false
+    // A política de acesso (RLS) só devolve a linha da própria pessoa.
+    const { data } = await supabase.from('chata_content').select('data').limit(1).maybeSingle()
+    if (!data) return false
+    store.setPrivateContent(await signMedia(data.data))
+    return true
+  }
+
+  async function signIn(email, password) {
+    const supabase = await getClient()
+    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    if (error) throw new Error('E-mail ou senha não conferem.')
+    if (!(await load())) {
+      await supabase.auth.signOut()
+      throw new Error('Essa conta ainda não tem conteúdo liberado.')
+    }
+    store.login(store.content.student.nickname)
+  }
+
+  async function signOut() {
+    if (enabled) await (await getClient()).auth.signOut()
+    store.logout()
+  }
+
+  return { enabled, load, signIn, signOut }
+}

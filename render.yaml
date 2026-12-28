@@ -1,0 +1,14 @@
+# Alternativa à Vercel: site servido pelo Nitro como serviço Node no Render.
+services:
+  - type: web
+    name: a-chata-ensina
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node .output/server/index.mjs
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NITRO_PRESET
+        value: node-server

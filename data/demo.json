@@ -1,0 +1,630 @@
+{
+  "student": {
+    "name": "Alex Souza",
+    "nickname": "Alex",
+    "role": "Coordenadora Administrativa Financeira"
+  },
+  "landing": {
+    "eyebrow": "Alex, o corre do administrativo no Colégio Modelo",
+    "recado": "Oi, Alex! Comece por Português, copie o primeiro modelo e use hoje. Dúvida? Marque uma mentoria.",
+    "ctaTitle": "Bora deixar o Farofa sem serviço?"
+  },
+  "mascot": "Farofa",
+  "inspectors": [
+    {
+      "name": "Farofa",
+      "role": "Auditor gramatical e financeiro",
+      "icon": "i-lucide-dog",
+      "quote": "Farejei um \"vou estar enviando\" no terceiro parágrafo. Au."
+    },
+    {
+      "name": "Pipoca",
+      "role": "Diretora de arte",
+      "icon": "i-lucide-palette",
+      "quote": "Cinco fontes no mesmo comunicado? Eu não assino isso."
+    },
+    {
+      "name": "Biscoito",
+      "role": "Tech lead hacker",
+      "icon": "i-lucide-terminal",
+      "quote": "Colou CPF na IA? Revoguei sua confiança. Anonimize e tente de novo."
+    }
+  ],
+  "checkout": {
+    "price": "R$ 497,00",
+    "extras": [
+      {
+        "id": "bebida",
+        "title": "Café",
+        "text": "Um café depois do expediente",
+        "icon": "i-lucide-coffee",
+        "total": "um café"
+      },
+      {
+        "id": "jantar",
+        "title": "Lanche",
+        "text": "A mentora aceita convite",
+        "icon": "i-lucide-utensils",
+        "total": "um lanche"
+      },
+      {
+        "id": "elogio",
+        "title": "Elogio",
+        "text": "Cai na hora, sem taxa",
+        "icon": "i-lucide-heart",
+        "total": "um elogio"
+      }
+    ],
+    "drinkQuestion": "Qual café?",
+    "drinks": [
+      {
+        "id": "coado",
+        "name": "Coado",
+        "total": "um coado",
+        "joke": "Coado: simples e direto, como um bom e-mail."
+      },
+      {
+        "id": "espresso",
+        "name": "Espresso",
+        "total": "um espresso",
+        "joke": "Espresso: curto, sem textão."
+      },
+      {
+        "id": "pingado",
+        "name": "Pingado",
+        "total": "um pingado",
+        "joke": "Pingado: para quem concilia o extrato cedo."
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "portugues",
+      "title": "Português & Comunicação Administrativa",
+      "short": "Escreva curto, claro e sem passar vergonha.",
+      "icon": "i-lucide-message-square-text",
+      "cover": "/covers/portugues.svg",
+      "priority": true,
+      "lessons": [
+        {
+          "id": "whatsapp",
+          "title": "WhatsApp sem textão",
+          "minutes": 8,
+          "free": true,
+          "resumo": "Uma mensagem boa se entende sozinha: quem fala, sobre o quê, o que precisa e até quando.",
+          "passoAPasso": [
+            "Cumprimente e se identifique com nome, função e colégio.",
+            "Diga o assunto na primeira frase. Nada de só \"oi, tudo bem?\" e sumir.",
+            "Mande uma mensagem completa, em vez de cinco picadas.",
+            "Sem textão: até cinco linhas. Se passar disso, ligue ou marque uma conversa.",
+            "Faça um pedido por vez, com prazo claro.",
+            "Envie em horário comercial. Valores e pendências, só no privado.",
+            "Feche dizendo o próximo passo."
+          ],
+          "templates": [
+            {
+              "title": "Primeiro contato",
+              "text": "Bom dia, [nome]! Aqui é a Alex, da coordenação administrativa e financeira do colégio Modelo.\nEstou entrando em contato sobre [assunto].\nPoderia [ação] até [data]?\nFico à disposição."
+            },
+            {
+              "title": "Fora do horário",
+              "text": "Olá! Recebi sua mensagem. Nosso atendimento é de [dias], das [hora] às [hora]. Retorno no próximo horário de atendimento."
+            }
+          ],
+          "checklist": [
+            "Identifiquei quem sou",
+            "O assunto está na primeira frase",
+            "Há um pedido e um prazo",
+            "Não há dado sensível em grupo"
+          ],
+          "materials": [
+            "Celular com o WhatsApp do trabalho",
+            "Três mensagens recentes, sem dados pessoais"
+          ],
+          "mentoriaPratica": "Pegue três mensagens enviadas na última semana e reescreva cada uma em um único bloco. Leiam juntas em voz alta."
+        },
+        {
+          "id": "trocas",
+          "title": "Me ou mim, dá ou dar, mais ou mas",
+          "minutes": 8,
+          "free": true,
+          "resumo": "Trocas que a fala esconde e a escrita entrega. Cada uma tem um teste rápido.",
+          "passoAPasso": [
+            "\"Min\" não existe: antes do verbo use \"me\" (me envie); depois de preposição, \"mim\" (para mim).",
+            "Teste do \"dá\": se cabe \"é possível\", escreva \"dá\". \"Dar\" vem depois de outro verbo: vou dar.",
+            "\"Mais\" é quantidade ou tempo (mais tarde). \"Mas\" é o mesmo que \"porém\".",
+            "Depois de \"vai\", \"vou\" ou \"pode\", o verbo fica com R: vai perdoar, pode mandar.",
+            "\"Não precisa\" não leva R. Em pedido, \"fica bem\", e não \"ficar bem\".",
+            "Ponto e vírgula pedem um espaço depois. Uma ideia por frase."
+          ],
+          "templates": [
+            {
+              "title": "Errado e certo no trabalho",
+              "text": "Errado: Pode min enviar o boleto?\nCerto: Pode me enviar o boleto?\n\nErrado: Não dar pra emitir hoje.\nCerto: Não dá pra emitir hoje.\n\nErrado: Envio mas tarde.\nCerto: Envio mais tarde.\n\nErrado: Não precisar imprimir.\nCerto: Não precisa imprimir."
+            }
+          ],
+          "checklist": [
+            "Procurei a palavra min no texto",
+            "Testei cada dar e dá",
+            "Conferi cada mais e mas",
+            "Coloquei ponto entre as ideias"
+          ],
+          "materials": [
+            "Este guia aberto ao lado do WhatsApp"
+          ],
+          "mentoriaPratica": "Ditem cinco avisos do colégio em voz alta, escrevam e confiram as quatro trocas juntas."
+        },
+        {
+          "id": "cobranca",
+          "title": "Cobrança elegante, com o filtro do Farofa",
+          "minutes": 12,
+          "free": true,
+          "resumo": "Cobrar é informar valor, vencimento e caminho para resolver. Antes de enviar, passe pelo filtro do cão Farofa: isso constrange alguém? Se sim, reescreva.",
+          "passoAPasso": [
+            "Confira o pagamento no sistema e no extrato antes de cobrar.",
+            "Fale somente com o responsável financeiro, no privado.",
+            "Informe mês, valor atualizado e vencimento original.",
+            "Ofereça o meio de pagamento e uma opção de conversar.",
+            "Registre data, canal e resposta de cada contato.",
+            "Nunca envolva o aluno: a Lei 9.870/1999 proíbe reter documentos ou aplicar penalidade pedagógica por inadimplência."
+          ],
+          "templates": [
+            {
+              "title": "1º aviso (lembrete)",
+              "text": "Olá, [nome]! Tudo bem? Não identificamos o pagamento da mensalidade de [mês], com vencimento em [data], no valor de R$ [valor].\nSe já pagou, pode me enviar o comprovante? Caso contrário, segue o boleto atualizado: [link]."
+            },
+            {
+              "title": "2º aviso (proposta)",
+              "text": "Olá, [nome]. A mensalidade de [mês] continua em aberto, no valor atualizado de R$ [valor].\nQueremos ajudar a regularizar. Podemos conversar sobre as opções até [data]?"
+            },
+            {
+              "title": "Após o acordo",
+              "text": "Obrigada, [nome]! Confirmando o combinado: [parcelas] de R$ [valor], com primeiro vencimento em [data]. Qualquer imprevisto, me avise antes do vencimento."
+            }
+          ],
+          "checklist": [
+            "Conferi o extrato",
+            "Falei só com o responsável financeiro",
+            "Sem ameaça, ironia ou exposição",
+            "Registrei o contato"
+          ],
+          "materials": [
+            "Lista de pendências conferida",
+            "Extrato ou relatório do sistema",
+            "Meio de pagamento atualizado"
+          ],
+          "mentoriaPratica": "Simulação presencial: uma faz o responsável chateado, a outra responde sem prometer o que não pode. Depois invertam os papéis."
+        },
+        {
+          "id": "gerundismo",
+          "title": "Adeus, gerundismo e vírgulas proibidas",
+          "minutes": 8,
+          "free": true,
+          "resumo": "Gerundismo enfraquece o compromisso e vírgula no lugar errado quebra a frase. Use o verbo direto e não separe o que anda junto.",
+          "passoAPasso": [
+            "Procure \"vou estar\", \"vamos estar\" e \"estarei + -ndo\".",
+            "Troque pelo futuro simples ou por \"vou + verbo\".",
+            "Acrescente o prazo: \"enviarei até sexta\".",
+            "Mantenha o gerúndio quando a ação está em andamento: \"estou conferindo\".",
+            "Não separe sujeito e verbo: \"Os responsáveis receberam o boleto.\"",
+            "Não separe verbo e complemento: \"Informamos que o prazo termina sexta.\"",
+            "Isole o chamamento com vírgula: \"Bom dia, Ana.\""
+          ],
+          "templates": [
+            {
+              "title": "Trocas rápidas",
+              "text": "vou estar enviando → enviarei\nvamos estar verificando → vamos verificar\nestarei retornando → retorno até [data]"
+            },
+            {
+              "title": "Vírgulas: errado e certo",
+              "text": "Errado: A direção do colégio, informa o novo horário.\nCerto: A direção do colégio informa o novo horário.\n\nErrado: Solicitamos, o comprovante.\nCerto: Solicitamos o comprovante."
+            },
+            {
+              "title": "E-mail completo",
+              "text": "Assunto: [tema] - [prazo]\n\nPrezado(a) [nome],\n\nEnviarei o relatório de [assunto] até [data].\nPara concluí-lo, preciso de [item] até [data].\n\nAtenciosamente,\nAlex\nCoordenação Administrativa Financeira"
+            }
+          ],
+          "checklist": [
+            "Assunto específico",
+            "Sem gerundismo",
+            "Sem vírgula entre sujeito e verbo",
+            "Prazo com data",
+            "Anexo conferido"
+          ],
+          "materials": [
+            "Cinco e-mails enviados recentemente"
+          ],
+          "mentoriaPratica": "Abra os últimos cinco e-mails enviados e marque cada \"estar + -ndo\". Reescrevam juntas."
+        },
+        {
+          "id": "revisao",
+          "title": "Farofa fiscaliza: os erros que escapam",
+          "minutes": 10,
+          "free": true,
+          "resumo": "Antes de enviar, o Farofa pergunta: está certo, está claro e foi para a pessoa certa?",
+          "passoAPasso": [
+            "\"Segue anexo\" concorda: segue anexa a planilha, seguem anexos os boletos.",
+            "\"Haver\" no sentido de existir não vai para o plural: houve problemas.",
+            "Use \"há\" para tempo passado e \"a\" para futuro: há dois dias, daqui a dois dias.",
+            "\"Obrigada\" para quem escreve no feminino.",
+            "Leia valor, data e nome duas vezes antes de enviar."
+          ],
+          "templates": [
+            {
+              "title": "Correção de erro já enviado",
+              "text": "Olá, [nome]! Corrigindo minha mensagem anterior: o [valor/data] correto é [informação]. Desculpe o transtorno."
+            }
+          ],
+          "checklist": [
+            "Destinatário certo",
+            "Valores e datas conferidos",
+            "Concordância revisada",
+            "Li em voz alta"
+          ],
+          "materials": [
+            "Um rascunho real sem dados pessoais"
+          ],
+          "mentoriaPratica": "Sua mentora escreve um e-mail com cinco erros escondidos. Ache todos em cinco minutos."
+        }
+      ]
+    },
+    {
+      "id": "escritorio",
+      "title": "E-mail e Documentos no Celular",
+      "short": "Enviar e-mail com anexo e escanear sem scanner.",
+      "icon": "i-lucide-mail",
+      "cover": "/covers/escritorio.svg",
+      "lessons": [
+        {
+          "id": "email",
+          "title": "Enviar um e-mail com anexo",
+          "minutes": 8,
+          "resumo": "Destinatário certo, assunto claro, texto curto e o arquivo conferido.",
+          "passoAPasso": [
+            "Abra o app de e-mail e toque em Escrever.",
+            "Em Para, coloque quem precisa agir. Cc é quem só acompanha. Cco esconde os endereços uns dos outros.",
+            "Escreva o assunto com o tema e o prazo.",
+            "Toque no clipe, escolha o arquivo e abra para conferir se é o certo.",
+            "Escreva o texto, releia o destinatário e envie."
+          ],
+          "templates": [
+            {
+              "title": "E-mail com documento",
+              "text": "Assunto: Comprovante de pagamento - [mês]\n\nBom dia, [nome].\n\nSegue em anexo o comprovante de pagamento referente a [mês].\nPode confirmar o recebimento até [data]?\n\nObrigada,\nAlex\nColégio Modelo"
+            }
+          ],
+          "checklist": [
+            "Destinatário conferido",
+            "Assunto preenchido",
+            "Anexo aberto e conferido"
+          ],
+          "materials": [
+            "App de e-mail no celular"
+          ],
+          "mentoriaPratica": "Enviem um e-mail de teste com anexo uma para a outra."
+        },
+        {
+          "id": "escanear",
+          "title": "Escanear documento pelo celular",
+          "minutes": 6,
+          "resumo": "O celular vira scanner e gera um PDF. Os nomes dos botões mudam um pouco entre aparelhos.",
+          "passoAPasso": [
+            "Coloque o papel em um fundo escuro, com boa luz e sem sombra.",
+            "No iPhone: app Notas, nova nota, ícone de anexo, Escanear documentos.",
+            "No Android: app Google Drive, botão de câmera ou de digitalizar.",
+            "Ajuste os cantos, adicione as outras páginas e salve em PDF.",
+            "Dê um nome que se ache depois e confira se dá para ler tudo."
+          ],
+          "templates": [
+            {
+              "title": "Nome do arquivo",
+              "text": "2027-01-15_boleto_fornecedor.pdf\n(ano-mês-dia, tipo e de quem)"
+            }
+          ],
+          "checklist": [
+            "Texto legível",
+            "Todas as páginas",
+            "Arquivo renomeado",
+            "Enviado só para quem precisa"
+          ],
+          "materials": [
+            "Celular",
+            "Documento sobre a mesa"
+          ],
+          "mentoriaPratica": "Escaneiem um documento de teste e enviem por e-mail, do começo ao fim."
+        }
+      ]
+    },
+    {
+      "id": "planilhas",
+      "title": "Planilhas Financeiras sem Caos",
+      "short": "Base organizada, PROCV, XLOOKUP e conciliação.",
+      "icon": "i-lucide-table",
+      "cover": "/covers/planilhas.svg",
+      "lessons": [
+        {
+          "id": "fluxo",
+          "title": "Base organizada e fluxo de caixa",
+          "minutes": 10,
+          "free": true,
+          "resumo": "Toda entrada e saída vira uma linha; o saldo é calculado, nunca digitado.",
+          "passoAPasso": [
+            "Use uma linha por lançamento, um cabeçalho e nenhuma célula mesclada.",
+            "Crie as colunas Data, Descrição, Categoria, Entrada, Saída e Saldo.",
+            "Lance o saldo inicial na primeira linha.",
+            "Calcule o saldo acumulado e arraste.",
+            "Resuma por categoria com SOMASES."
+          ],
+          "templates": [
+            {
+              "title": "Saldo acumulado (F3)",
+              "text": "=F2+D3-E3"
+            },
+            {
+              "title": "Total por categoria",
+              "text": "=SOMASES(E:E;C:C;\"Folha\")"
+            }
+          ],
+          "checklist": [
+            "Saldo inicial confere com o banco",
+            "Toda linha tem categoria"
+          ],
+          "materials": [
+            "Excel ou Google Planilhas",
+            "Extrato fictício ou sem identificação"
+          ],
+          "mentoriaPratica": "Lancem uma semana real com dados fictícios de nomes e confiram o saldo."
+        },
+        {
+          "id": "procx",
+          "title": "Pendências com PROCV e XLOOKUP",
+          "minutes": 12,
+          "free": true,
+          "resumo": "Os dois buscam um valor pela chave. O XLOOKUP (PROCX no Excel em português) é mais seguro e existe no Excel 365; no Google Planilhas, use XLOOKUP.",
+          "passoAPasso": [
+            "Escolha uma chave única, como o número da matrícula.",
+            "Com PROCV, a chave precisa estar na primeira coluna do intervalo.",
+            "Use FALSO para busca exata.",
+            "No PROCX, informe o que mostrar quando não encontrar."
+          ],
+          "templates": [
+            {
+              "title": "PROCV",
+              "text": "=PROCV(A2;Alunos!A:D;4;FALSO)"
+            },
+            {
+              "title": "Listar pendência",
+              "text": "=SE(PROCX(A2;Pagamentos!A:A;Pagamentos!C:C;\"\")=\"\";\"Pendente\";\"Pago\")"
+            },
+            {
+              "title": "PROCX (XLOOKUP)",
+              "text": "=PROCX(A2;Alunos!A:A;Alunos!D:D;\"Não encontrado\")"
+            }
+          ],
+          "checklist": [
+            "Chave sem espaços sobrando",
+            "Testei com um código que não existe"
+          ],
+          "materials": [
+            "Planilha com chave única, como matrícula fictícia"
+          ],
+          "mentoriaPratica": "Monte duas abas pequenas e busque o valor da mensalidade pela matrícula."
+        },
+        {
+          "id": "conciliacao",
+          "title": "Conciliação bancária",
+          "minutes": 10,
+          "free": true,
+          "resumo": "Conciliar é provar que extrato e controle contam a mesma história.",
+          "passoAPasso": [
+            "Cole o extrato em uma aba e o controle em outra.",
+            "Cruze pelo identificador do pagamento.",
+            "Filtre os não encontrados.",
+            "Explique cada diferença antes de fechar o dia."
+          ],
+          "templates": [
+            {
+              "title": "Status da linha",
+              "text": "=SE(CONT.SE(Extrato!C:C;A2)>0;\"Conciliado\";\"Pendente\")"
+            }
+          ],
+          "checklist": [
+            "Saldo final bate",
+            "Pendências com responsável e data"
+          ],
+          "materials": [
+            "Extrato e controle do mesmo período"
+          ],
+          "mentoriaPratica": "Inclua uma diferença proposital e peça para ela ser encontrada."
+        }
+      ]
+    },
+    {
+      "id": "ia",
+      "title": "IA na Administração",
+      "short": "Prompts para rascunhar, resumir e revisar.",
+      "icon": "i-lucide-sparkles",
+      "cover": "/covers/ia.svg",
+      "audioLab": true,
+      "lessons": [
+        {
+          "id": "prompt",
+          "title": "Prompt com dados anonimizados",
+          "minutes": 8,
+          "resumo": "Diga o papel, o contexto, a tarefa e o formato. Depois revise tudo.",
+          "passoAPasso": [
+            "Explique quem você é e para quem é o texto.",
+            "Peça um formato e um tamanho.",
+            "Antes de colar, troque nomes por [ALUNO 1] e [RESPONSÁVEL 1].",
+            "Apague CPF, telefone, endereço, matrícula, dados bancários e de saúde.",
+            "Guarde a chave de quem é quem fora da IA.",
+            "Confira fatos, contas e leis antes de usar."
+          ],
+          "templates": [
+            {
+              "title": "Anonimização antes de enviar",
+              "text": "O texto abaixo usa marcadores como [ALUNO 1] e [RESPONSÁVEL 1]. Mantenha os marcadores, não tente descobrir identidades e reescreva em tom cordial:\n[texto anonimizado]"
+            },
+            {
+              "title": "Rascunho de comunicado",
+              "text": "Sou coordenadora administrativa de um colégio. Escreva um comunicado aos responsáveis sobre [assunto], em até 100 palavras, tom cordial e direto, com o prazo [data]. Não invente informações."
+            },
+            {
+              "title": "Revisão",
+              "text": "Revise o português do texto abaixo sem mudar o sentido. Liste as correções e explique cada uma em uma linha:\n[texto sem dados pessoais]"
+            }
+          ],
+          "checklist": [
+            "Sem dados pessoais",
+            "Revisei o resultado"
+          ],
+          "materials": [
+            "Ferramenta de IA autorizada pelo colégio",
+            "Texto já anonimizado"
+          ],
+          "mentoriaPratica": "Rode o mesmo pedido com e sem contexto e comparem."
+        }
+      ]
+    },
+    {
+      "id": "canva",
+      "title": "Canva para Comunicados",
+      "short": "Avisos legíveis, sob o olhar da Pipoca.",
+      "icon": "i-lucide-palette",
+      "cover": "/covers/canva.svg",
+      "lessons": [
+        {
+          "id": "comunicado",
+          "title": "Comunicado em 10 minutos",
+          "minutes": 10,
+          "resumo": "Um título, uma data e uma ação. Antes de publicar, pergunte se passaria pelo olhar da Pipoca.",
+          "passoAPasso": [
+            "Escolha um modelo vertical 1080 × 1350.",
+            "Use as cores e o logo do colégio.",
+            "Deixe no máximo duas fontes.",
+            "Exporte em PNG e abra no celular antes de enviar."
+          ],
+          "templates": [
+            {
+              "title": "Estrutura do aviso",
+              "text": "[TÍTULO]\n[O que acontece]\n[Data e horário]\n[O que fazer]\n[Contato]"
+            }
+          ],
+          "checklist": [
+            "Legível no celular",
+            "Data conferida",
+            "Sem foto de aluno sem autorização"
+          ],
+          "materials": [
+            "Conta no Canva",
+            "Logo e cores do colégio"
+          ],
+          "mentoriaPratica": "Criem juntas o aviso de rematrícula."
+        }
+      ]
+    },
+    {
+      "id": "capcut",
+      "title": "CapCut Express",
+      "short": "Vídeos curtos com legenda, sem sofrimento.",
+      "icon": "i-lucide-clapperboard",
+      "cover": "/covers/capcut.svg",
+      "audioLab": true,
+      "lessons": [
+        {
+          "id": "video",
+          "title": "Aviso em vídeo de 30 segundos",
+          "minutes": 10,
+          "resumo": "Grave vertical, corte as pausas e legende.",
+          "passoAPasso": [
+            "Escreva três frases: aviso, data e ação.",
+            "Grave em 9:16, com luz de frente.",
+            "Corte silêncios e erros.",
+            "Escolha um preset de Áudio & Trilha com IA e baixe o volume sob a voz.",
+            "Gere legendas automáticas e revise uma a uma."
+          ],
+          "templates": [
+            {
+              "title": "Roteiro",
+              "text": "Oi, famílias! [aviso].\nAnotem: [data].\nO que fazer: [ação]. Até mais!"
+            }
+          ],
+          "checklist": [
+            "Até 30 segundos",
+            "Legendas revisadas",
+            "Áudio claro"
+          ],
+          "materials": [
+            "Celular com CapCut",
+            "Lugar silencioso",
+            "Gerador de música com IA"
+          ],
+          "mentoriaPratica": "Gravem duas versões e escolham a mais natural."
+        }
+      ]
+    },
+    {
+      "id": "tempo",
+      "title": "Rotina sem Sufoco",
+      "short": "Feche o dia e descanse.",
+      "icon": "i-lucide-timer",
+      "cover": "/covers/tempo.svg",
+      "lessons": [
+        {
+          "id": "prioridades",
+          "title": "Fechar o dia: foco, pausa e descanso",
+          "minutes": 7,
+          "resumo": "Escolha três entregas por dia, proteja um bloco de foco e saia na hora.",
+          "passoAPasso": [
+            "Anote tudo o que está pendente.",
+            "Marque as três com prazo ou impacto maior.",
+            "Faça um bloco de 25 minutos com o WhatsApp silenciado.",
+            "Deixe 5 minutos no fim para planejar amanhã.",
+            "Feche o expediente e vá treinar.",
+            "Reserve um horário de descanso sem notificações.",
+            "Comemore as entregas da semana."
+          ],
+          "templates": [
+            {
+              "title": "Plano do dia",
+              "text": "1. [entrega] até [hora]\n2. [entrega] até [hora]\n3. [entrega] até [hora]\nDepois eu vejo: [lista]"
+            }
+          ],
+          "checklist": [
+            "Três prioridades escritas",
+            "Um bloco de foco feito",
+            "Amanhã planejado"
+          ],
+          "materials": [
+            "Lista de pendências",
+            "Fones de ouvido"
+          ],
+          "mentoriaPratica": "Sexta, revisem juntas o que travou a semana."
+        }
+      ]
+    }
+  ],
+  "audioLabPresets": {
+    "rules": [
+      "Volume: com voz, comece a trilha entre 10% e 20% e ouça no alto-falante do celular.",
+      "Direitos: confira se os termos do gerador permitem o uso pelo colégio. Não peça imitação de artista ou de música existente."
+    ],
+    "presets": [
+      {
+        "id": "trilha",
+        "title": "Trilha de fundo",
+        "text": "Instrumental leve e otimista para um aviso escolar, violão e teclado suaves, 90 BPM, sem vocais, sem mudanças bruscas, 30 segundos, final com fade out. Composição original."
+      },
+      {
+        "id": "vinheta",
+        "title": "Vinheta de abertura",
+        "text": "Vinheta instrumental original de 4 segundos, alegre e acolhedora, marimba e sino suave, sem vocais, terminando em uma nota clara."
+      },
+      {
+        "id": "pulso",
+        "title": "Pulso de atenção",
+        "text": "Sinal sonoro curto de 2 segundos para destacar um prazo, dois toques suaves e ascendentes, sem estridência, sem vocais."
+      }
+    ]
+  }
+}
