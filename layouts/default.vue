@@ -2,11 +2,12 @@
 const store = useCourseStore()
 const remote = useRemote()
 const mounted = ref(false)
+const { privateMode } = useRuntimeConfig().public
 onMounted(() => { mounted.value = true })
 
 async function leave() {
   await remote.signOut()
-  await navigateTo('/')
+  if (!privateMode) await navigateTo('/')
 }
 </script>
 
@@ -24,7 +25,7 @@ async function leave() {
           <UButton to="/personalizar" variant="ghost" size="xl" icon="i-lucide-settings" aria-label="Personalizar" />
           <UButton variant="ghost" color="neutral" size="xl" icon="i-lucide-log-out" aria-label="Sair" @click="leave" />
         </div>
-        <UButton v-else to="/login" variant="soft" size="lg">Entrar</UButton>
+        <UButton v-else-if="!privateMode" to="/login" variant="soft" size="lg">Entrar</UButton>
       </nav>
     </header>
     <main id="conteudo" class="mx-auto max-w-5xl px-4 py-8">

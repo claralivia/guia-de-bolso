@@ -3,7 +3,8 @@ const store = useCourseStore()
 const route = useRoute()
 const name = ref(store.userName || store.content.student.nickname)
 const remote = useRemote()
-const account = ref(false)
+const { privateMode } = useRuntimeConfig().public
+const account = ref(privateMode)
 const email = ref('')
 const password = ref('')
 const error = ref('')
@@ -56,7 +57,7 @@ async function submit() {
       <p v-if="error" role="alert" class="text-red-700">{{ error }}</p>
       <UButton type="submit" size="xl" block :loading="loading">Entrar</UButton>
     </form>
-    <UButton v-if="remote.enabled" variant="link" block @click="account = !account">
+    <UButton v-if="remote.enabled && !privateMode" variant="link" block @click="account = !account">
       {{ account ? 'Ver a demonstração' : 'Tenho uma conta' }}
     </UButton>
   </div>

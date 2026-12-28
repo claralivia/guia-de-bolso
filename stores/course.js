@@ -6,6 +6,8 @@ const percent = (done, total) => (total ? Math.round((done / total) * 100) : 0)
 
 export const useCourseStore = defineStore('course', {
   state: () => ({
+    // Nome do produto definido no ambiente; vazio usa o do conteúdo.
+    brand: useRuntimeConfig().public.appName,
     userName: '',
     premium: false,
     completed: [],
@@ -20,7 +22,7 @@ export const useCourseStore = defineStore('course', {
     content: (state) => state.override ?? demo,
     editable: (state) => state.source ?? state.override ?? demo,
     appName() {
-      return this.content.appName || demo.appName
+      return this.override?.appName || this.brand || demo.appName
     },
     modules() {
       return this.content.modules

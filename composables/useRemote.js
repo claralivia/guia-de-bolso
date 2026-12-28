@@ -4,7 +4,7 @@ const PREFIX = 'storage:'
 let client
 
 export function useRemote() {
-  const { supabaseUrl, supabaseKey } = useRuntimeConfig().public
+  const { supabaseUrl, supabaseKey, privateMode } = useRuntimeConfig().public
   const store = useCourseStore()
   const enabled = Boolean(supabaseUrl && supabaseKey)
 
@@ -68,6 +68,13 @@ export function useRemote() {
 
   async function signOut() {
     if (enabled) await (await getClient()).auth.signOut()
+    if (privateMode) {
+      // Recarrega no login sem limpar o conteúdo antes, para a demonstração não piscar na tela.
+      store.userName = ''
+      await nextTick()
+      window.location.replace('/login')
+      return
+    }
     store.logout()
   }
 
