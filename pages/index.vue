@@ -1,5 +1,6 @@
 <script setup>
 const store = useCourseStore()
+const { newTheme } = useRuntimeConfig().public
 
 const countdown = ref('--:--:--')
 const showScript = ref(false)
@@ -35,7 +36,8 @@ const faq = computed(() => [
 </script>
 
 <template>
-  <div>
+  <VendasNovo v-if="newTheme" />
+  <div v-else>
     <div class="sticky top-0 z-30 flex min-h-11 flex-wrap items-center justify-center gap-x-2 rounded-xl border border-orange-300 bg-[#fffaf5] px-3 py-2 text-center text-sm font-semibold">
       <UIcon name="i-lucide-alarm-clock" class="size-5 text-orange-700" />
       <span>Desconto da mentora acaba em</span>

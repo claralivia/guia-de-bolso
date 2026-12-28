@@ -13,7 +13,9 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css', ...(newTheme ? ['~/assets/css/tema-novo.css'] : [])],
   devtools: { enabled: false },
   ui: { fonts: false },
-  colorMode: { preference: 'light', fallback: 'light', storageKey: 'chata-tema-claro' },
+  colorMode: newTheme
+    ? { preference: 'dark', fallback: 'dark', storageKey: 'chata-tema-vendas' }
+    : { preference: 'light', fallback: 'light', storageKey: 'chata-tema-claro' },
   icon: { clientBundle: { scan: true } },
   piniaPluginPersistedstate: { storage: 'localStorage' },
   // O progresso vive no localStorage: as telas logadas renderizam só no navegador.
@@ -32,7 +34,7 @@ export default defineNuxtConfig({
       meta: [
         { name: 'description', content: 'Guias rápidos de rotina administrativa e financeira.' },
         { name: 'robots', content: 'noindex, nofollow' },
-        { name: 'theme-color', content: newTheme ? '#f6f1f3' : '#fffaf5' }
+        { name: 'theme-color', content: newTheme ? '#0a0a0f' : '#fffaf5' }
       ],
       link: newTheme
         ? [{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap' }]

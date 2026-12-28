@@ -6,6 +6,11 @@ const store = useCourseStore()
 const copy = useCopy()
 const hasOwnCover = (item) => Boolean(item.cover) && !item.cover.startsWith('/covers/')
 
+const phrase = computed(() => {
+  if (store.progress === 100) return 'Formatura! Pode emoldurar o certificado imaginário.'
+  return store.progress ? 'Não para agora: o resultado está logo ali!' : 'Sua transformação começa hoje!'
+})
+
 const next = computed(() => {
   const ordered = [...store.modules].sort((a, b) => Number(Boolean(b.priority)) - Number(Boolean(a.priority)))
   for (const module of ordered) {
@@ -23,6 +28,7 @@ const next = computed(() => {
         <div class="min-w-0 flex-1">
           <h1 class="text-3xl font-extrabold">Oi, {{ store.userName }}!</h1>
           <p class="text-slate-600">{{ store.completedCount }} de {{ store.totalLessons }} aulas concluídas</p>
+          <p class="mt-1 text-sm font-bold text-orange-700">{{ phrase }}</p>
         </div>
         <div
           class="grid size-20 shrink-0 place-items-center rounded-full"
@@ -42,7 +48,7 @@ const next = computed(() => {
         <UIcon name="i-lucide-arrow-right" class="size-6 shrink-0 text-orange-700" />
       </NuxtLink>
 
-      <UButton v-if="!store.premium" to="/checkout" variant="soft" size="lg" block icon="i-lucide-lock-open">Liberar todas as aulas</UButton>
+      <NuxtLink v-if="!store.premium" to="/checkout" class="botao-vendas">Liberar todas as aulas com 100% off</NuxtLink>
     </section>
 
     <section aria-labelledby="painel-modulos">

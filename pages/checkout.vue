@@ -1,5 +1,6 @@
 <script setup>
 const store = useCourseStore()
+const { newTheme } = useRuntimeConfig().public
 
 const student = computed(() => store.content.student)
 const price = computed(() => store.content.checkout.price)
@@ -42,6 +43,9 @@ const stateClass = (active) =>
 <template>
   <form class="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-start" @submit.prevent="submit">
     <div class="space-y-6">
+      <p v-if="newTheme" class="faixa-urgencia rounded-xl px-3 py-2 text-center text-sm font-extrabold uppercase">
+        Falta 1 passo! Vaga reservada por <CronometroNovo compact />
+      </p>
       <h1 class="text-3xl font-black">Finalizar matrícula</h1>
 
       <fieldset class="card space-y-4">

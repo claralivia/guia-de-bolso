@@ -13,7 +13,8 @@ const loading = ref(false)
 // Aceita apenas caminhos internos como destino.
 const target = computed(() => {
   const redirect = String(route.query.redirect ?? '')
-  return /^\/(?![/\\])/.test(redirect) ? redirect : '/dashboard'
+  if (/^\/(?![/\\])/.test(redirect)) return redirect
+  return newTheme && !store.premium ? '/' : '/dashboard'
 })
 
 async function submitAccount() {
@@ -43,7 +44,8 @@ async function submit() {
         <UIcon name="i-lucide-glasses" class="size-9 text-(--ui-text-inverted)" />
       </span>
       <p class="mt-3 text-2xl font-extrabold">{{ store.appName }}</p>
-      <p class="text-slate-600">Guias rápidos para o dia a dia.</p>
+      <p class="mt-2"><span class="marca-texto font-extrabold uppercase">Área exclusiva de membros</span></p>
+      <p class="mt-2 text-slate-600">Sua vaga está reservada. Entre antes que o cronômetro zere: <CronometroNovo compact /></p>
     </div>
     <form v-if="!account" class="card space-y-4" @submit.prevent="submit">
       <h1 class="text-2xl font-bold">Entrar</h1>
